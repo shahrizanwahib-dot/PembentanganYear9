@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bicara Tunas - Bengkel Pengucapan Awam (Edisi Perayaan)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Patrick+Hand&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden; /* Prevent body scroll */
+        }
+
+        .hand-font {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        /* Animations */
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slideUp {
+            animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-900 h-screen w-full flex flex-col">
+
+    <!-- Navbar Simple -->
+    <div class="w-full p-5 flex justify-between items-center border-b border-slate-100 bg-white z-50 flex-shrink-0">
+        <div class="flex items-center gap-2 text-red-600">
+            <i data-lucide="mic-2" class="w-6 h-6"></i>
+            <span class="font-black tracking-tighter text-xl uppercase">Bicara<span class="text-slate-900">Tunas</span></span>
+        </div>
+        <div class="flex items-center gap-4">
+            <div class="text-xs font-bold bg-slate-100 px-3 py-1 rounded-full text-slate-500" id="slide-counter">1 / 7</div>
+        </div>
+    </div>
+
+    <!-- Main Canvas -->
+    <div class="flex-1 relative overflow-y-auto overflow-x-hidden bg-slate-50 scroll-smooth">
+        <!-- Decorative Circle -->
+        <div class="absolute -top-20 -right-20 w-96 h-96 bg-red-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+        <div class="absolute top-40 -left-20 w-72 h-72 bg-blue-50 rounded-full blur-3xl opacity-50 pointer-events-none"></div>
+
+        <!-- Content Container -->
+        <div id="slide-container" class="w-full min-h-full flex flex-col items-center justify-center p-8 md:p-12 relative z-10">
+            <!-- Content Injected Here -->
+        </div>
+    </div>
+
+    <!-- Control Bar -->
+    <div class="p-6 flex justify-between items-center bg-white border-t border-slate-100 flex-shrink-0">
+        <button onclick="changeSlide(-1)" id="btn-prev" class="group flex items-center gap-2 text-slate-400 hover:text-slate-800 transition disabled:opacity-30" disabled>
+            <div class="p-2 rounded-full bg-slate-100 group-hover:bg-slate-200"><i data-lucide="arrow-left" class="w-5 h-5"></i></div>
+            <span class="font-bold text-sm hidden md:block">Kembali</span>
+        </button>
+
+        <div class="flex gap-1">
+            <!-- Dots Indicator -->
+            <div id="dots-container" class="flex gap-2"></div>
+        </div>
+
+        <button onclick="changeSlide(1)" id="btn-next" class="group flex items-center gap-2 text-red-600 hover:text-red-700 transition">
+            <span class="font-bold text-sm hidden md:block">Seterusnya</span>
+            <div class="p-2 rounded-full bg-red-50 group-hover:bg-red-100 border border-red-100"><i data-lucide="arrow-right" class="w-5 h-5"></i></div>
+        </button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        
+        // Fallback placeholder function
+        const handleImgError = (img, text) => {
+            img.onerror = null; 
+            img.src = `https://placehold.co/600x600?text=${text}`;
+        };
+
+        const slides = [
+            {
+                // Slide 1: Title
+                render: () => `
+                    <div class="text-center max-w-4xl animate-slideUp py-10">
+                        <div class="inline-block mb-6 relative">
+                            <img src="images/workshop-intro.png" onerror="handleImgError(this, 'Mic+Icon')" class="w-40 h-40 object-cover rounded-full shadow-2xl border-4 border-white mx-auto">
+                            <div class="absolute -bottom-2 -right-2 bg-red-600 text-white p-2 rounded-full animate-bounce">
+                                <i data-lucide="party-popper" class="w-6 h-6"></i>
+                            </div>
+                        </div>
+                        <h1 class="text-5xl md:text-7xl font-black text-slate-900 mb-4 tracking-tight">
+                            Jom Cerita: <br><span class="text-red-600">Perayaan Kita!</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-slate-500 font-light mb-8">
+                            Kongsikan kemeriahan dan keunikan budaya anda.
+                        </p>
+                        <button onclick="changeSlide(1)" class="bg-slate-900 text-white px-8 py-4 rounded-full font-bold hover:bg-slate-800 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center mx-auto gap-2">
+                            Lihat Contoh <i data-lucide="arrow-right-circle" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                `
+            },
+            {
+                // Slide 2: Why Important? (Context)
+                render: () => `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 w-full max-w-6xl items-center animate-slideUp py-8">
+                        <div class="order-2 md:order-1 space-y-6">
+                            <div class="inline-flex items-center gap-2 bg-blue-50 text-blue-700 px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider">
+                                <i data-lucide="heart" class="w-4 h-4"></i> Kenapa Kita Berkongsi?
+                            </div>
+                            <h2 class="text-4xl md:text-5xl font-bold text-slate-900 leading-tight">
+                                Agar Kawan-kawan <br><span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">Kenal Budaya Kita.</span>
+                            </h2>
+                            <p class="text-lg text-slate-600 leading-relaxed">
+                                Bila kita bercerita tentang perayaan, kawan-kawan akan faham kenapa kita gembira. Jom lihat contoh-contoh menarik!
+                            </p>
+                        </div>
+                        <div class="order-1 md:order-2 relative">
+                            <img src="images/workshop-confidence.png" onerror="handleImgError(this, 'Murid+Gembira')" class="w-full h-auto rounded-3xl shadow-2xl transform rotate-2 hover:rotate-0 transition duration-500">
+                        </div>
+                    </div>
+                `
+            },
+            {
+                // Slide 3: Spotlight - Hari Raya
+                render: () => `
+                    <div class="w-full max-w-5xl animate-slideUp py-8">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center text-green-600"><i data-lucide="moon" class="w-5 h-5"></i></div>
+                            <h2 class="text-3xl font-bold text-slate-900">Hari Raya Aidilfitri</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white p-2 rounded-3xl shadow-lg border border-slate-100 rotate-1 hover:rotate-0 transition duration-300">
+                                <img src="images/festival-raya.png" onerror="handleImgError(this, 'Suasana+Hari+Raya')" class="w-full h-64 object-cover rounded-2xl">
+                                <div class="p-4 text-center font-hand text-slate-500 italic">"Suasana balik kampung yang meriah!"</div>
+                            </div>
+                            <div class="space-y-6 flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-green-800">Apa Yang Boleh Diceritakan?</h3>
+                                <div class="grid grid-cols-1 gap-4">
+                                    <div class="bg-green-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🥘</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Makanan</div>
+                                            <div class="text-sm text-slate-600">Ketupat, Rendang, Lemang.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">👕</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Pakaian</div>
+                                            <div class="text-sm text-slate-600">Baju Melayu & Baju Kurung cantik.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-green-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🤝</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Aktiviti</div>
+                                            <div class="text-sm text-slate-600">Bermaaf-maafan & Duit Raya.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                // Slide 4: Spotlight - CNY
+                render: () => `
+                    <div class="w-full max-w-5xl animate-slideUp py-8">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-red-600"><i data-lucide="sun" class="w-5 h-5"></i></div>
+                            <h2 class="text-3xl font-bold text-slate-900">Tahun Baru Cina</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white p-2 rounded-3xl shadow-lg border border-slate-100 -rotate-1 hover:rotate-0 transition duration-300">
+                                <img src="images/festival-cny.png" onerror="handleImgError(this, 'Tahun+Baru+Cina')" class="w-full h-64 object-cover rounded-2xl">
+                                <div class="p-4 text-center font-hand text-slate-500 italic">"Warna merah membawa tuah!"</div>
+                            </div>
+                            <div class="space-y-6 flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-red-800">Apa Yang Boleh Diceritakan?</h3>
+                                <div class="grid grid-cols-1 gap-4">
+                                    <div class="bg-red-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🍊</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Makanan</div>
+                                            <div class="text-sm text-slate-600">Limau Mandarin & Kuih Bakul.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-red-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🧧</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Adat</div>
+                                            <div class="text-sm text-slate-600">Pemberian Angpao & Makan Besar.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-red-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🦁</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Hiburan</div>
+                                            <div class="text-sm text-slate-600">Tarian Singa yang hebat!</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                // Slide 5: Spotlight - Deepavali
+                render: () => `
+                    <div class="w-full max-w-5xl animate-slideUp py-8">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center text-purple-600"><i data-lucide="flame" class="w-5 h-5"></i></div>
+                            <h2 class="text-3xl font-bold text-slate-900">Deepavali (Pesta Cahaya)</h2>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-white p-2 rounded-3xl shadow-lg border border-slate-100 rotate-1 hover:rotate-0 transition duration-300">
+                                <img src="images/festival-deepavali.png" onerror="handleImgError(this, 'Deepavali+Kolam')" class="w-full h-64 object-cover rounded-2xl">
+                                <div class="p-4 text-center font-hand text-slate-500 italic">"Cahaya mengalahkan kegelapan."</div>
+                            </div>
+                            <div class="space-y-6 flex flex-col justify-center">
+                                <h3 class="text-xl font-bold text-purple-800">Apa Yang Boleh Diceritakan?</h3>
+                                <div class="grid grid-cols-1 gap-4">
+                                    <div class="bg-purple-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🥨</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Makanan</div>
+                                            <div class="text-sm text-slate-600">Murukku & Manisan Laddu.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-purple-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🎨</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Seni</div>
+                                            <div class="text-sm text-slate-600">Kolam (Rangoli) yang berwarna-warni.</div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-purple-50 p-4 rounded-xl flex items-center gap-4">
+                                        <div class="text-2xl">🪔</div>
+                                        <div>
+                                            <div class="font-bold text-slate-800">Suasana</div>
+                                            <div class="text-sm text-slate-600">Pelita tanah liat dipasang.</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                // Slide 6: TASK ASSIGNMENT
+                render: () => `
+                    <div class="w-full max-w-4xl animate-slideUp py-8">
+                        <div class="text-center mb-8">
+                            <div class="inline-block px-4 py-1 bg-red-100 text-red-600 rounded-full text-sm font-black uppercase tracking-widest mb-4">Giliran Anda</div>
+                            <h2 class="text-4xl font-bold text-slate-900">Tugasan: "Perayaan Pilihan Saya"</h2>
+                            <p class="text-slate-500 text-lg">Pilih satu tajuk dan ceritakan di hadapan kelas.</p>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-100">
+                                <h3 class="font-bold text-xl mb-4 flex items-center gap-2"><i data-lucide="check-square" class="text-blue-500"></i> Pilih Satu:</h3>
+                                <div class="space-y-2">
+                                    <div class="p-3 bg-slate-50 rounded-lg hover:bg-blue-50 transition cursor-pointer font-medium text-slate-700">🎉 Hari Raya Aidilfitri</div>
+                                    <div class="p-3 bg-slate-50 rounded-lg hover:bg-red-50 transition cursor-pointer font-medium text-slate-700">🧧 Tahun Baru Cina</div>
+                                    <div class="p-3 bg-slate-50 rounded-lg hover:bg-purple-50 transition cursor-pointer font-medium text-slate-700">🪔 Deepavali</div>
+                                    <div class="p-3 bg-slate-50 rounded-lg hover:bg-green-50 transition cursor-pointer font-medium text-slate-700">🌾 Pesta Menuai / Gawai</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-indigo-50 p-8 rounded-3xl border border-indigo-100">
+                                <h3 class="font-bold text-xl mb-4 text-indigo-900 flex items-center gap-2"><i data-lucide="mic" class="text-indigo-600"></i> Isi Penting:</h3>
+                                <ul class="space-y-4">
+                                    <li class="flex items-center gap-3 text-indigo-800">
+                                        <span class="w-6 h-6 bg-white rounded-full flex items-center justify-center text-xs font-bold shadow-sm">1</span>
+                                        Nama Perayaan.
+                                    </li>
+                                    <li class="flex items-center gap-3 text-indigo-800">
+                                        <span class="w-6 h-6 bg-white rounded-full flex items-center justify-center text-xs font-bold shadow-sm">2</span>
+                                        Satu Makanan Istimewa.
+                                    </li>
+                                    <li class="flex items-center gap-3 text-indigo-800">
+                                        <span class="w-6 h-6 bg-white rounded-full flex items-center justify-center text-xs font-bold shadow-sm">3</span>
+                                        Kenapa anda suka?
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                // Slide 7: Ending
+                render: () => `
+                    <div class="text-center max-w-4xl animate-slideUp flex flex-col items-center py-10">
+                        <div class="w-32 h-32 bg-gradient-to-tr from-green-400 to-blue-500 rounded-full flex items-center justify-center mb-8 shadow-lg animate-bounce">
+                            <i data-lucide="thumbs-up" class="w-16 h-16 text-white"></i>
+                        </div>
+                        <h1 class="text-5xl md:text-6xl font-black text-slate-900 mb-6">
+                            Selamat Maju Jaya!
+                        </h1>
+                        <p class="text-xl text-slate-600 mb-8 max-w-2xl">
+                            Jangan malu, jangan segan. Cerita anda pasti menarik!
+                        </p>
+                        
+                        <div class="flex gap-4">
+                            <button onclick="location.reload()" class="px-8 py-3 bg-white border-2 border-slate-200 text-slate-700 rounded-full font-bold hover:bg-slate-50 transition">
+                                Ulang Semula
+                            </button>
+                            <!-- Link back to Main Story -->
+                            <a href="index.html" class="px-8 py-3 bg-slate-900 text-white rounded-full font-bold hover:bg-slate-800 transition shadow-lg flex items-center gap-2">
+                                Kembali ke Cerita <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        const container = document.getElementById('slide-container');
+        const dotsContainer = document.getElementById('dots-container');
+        const counter = document.getElementById('slide-counter');
+        const btnPrev = document.getElementById('btn-prev');
+        const btnNext = document.getElementById('btn-next');
+
+        function init() {
+            // Init Dots
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${idx === 0 ? 'bg-red-600 w-6' : 'bg-slate-300'}`;
+                dotsContainer.appendChild(dot);
+            });
+            renderSlide();
+        }
+
+        function renderSlide() {
+            container.innerHTML = slides[currentSlide].render();
+            lucide.createIcons();
+            
+            // Update Dots
+            Array.from(dotsContainer.children).forEach((dot, idx) => {
+                dot.className = `w-2 h-2 rounded-full transition-all duration-300 ${idx === currentSlide ? 'bg-red-600 w-6' : 'bg-slate-300'}`;
+            });
+
+            // Update Controls
+            counter.innerText = `${currentSlide + 1} / ${slides.length}`;
+            btnPrev.disabled = currentSlide === 0;
+            btnNext.disabled = currentSlide === slides.length - 1;
+            
+            if(currentSlide === slides.length - 1) {
+                btnNext.classList.add('opacity-0', 'pointer-events-none');
+            } else {
+                btnNext.classList.remove('opacity-0', 'pointer-events-none');
+            }
+        }
+
+        function changeSlide(dir) {
+            currentSlide += dir;
+            renderSlide();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) changeSlide(1);
+            if (e.key === 'ArrowLeft' && currentSlide > 0) changeSlide(-1);
+        });
+
+        init();
+    </script>
+</body>
+</html>
